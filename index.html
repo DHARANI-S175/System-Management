@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Task Management System</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f4f7;
+    margin: 0;
+    padding: 0;
+}
+.container {
+    width: 400px;
+    margin: 80px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+h2 {
+    text-align: center;
+    color: #2c3e50;
+}
+input, select, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+}
+button {
+    background: #3498db;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+button:hover {
+    background: #2980b9;
+}
+.hidden {
+    display: none;
+}
+.task {
+    background: #ecf0f1;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div class="container" id="loginPage">
+    <h2>Login</h2>
+    <input type="email" id="email" placeholder="Email" required>
+    <select id="role">
+        <option value="admin">Admin</option>
+        <option value="user">User</option>
+    </select>
+    <button onclick="login()">Login</button>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div class="container hidden" id="adminPage">
+    <h2>Admin Dashboard</h2>
+
+    <input type="text" id="title" placeholder="Task Title">
+    <input type="text" id="description" placeholder="Task Description">
+    <select id="priority">
+        <option>High</option>
+        <option>Medium</option>
+        <option>Low</option>
+    </select>
+    <input type="email" id="assignedTo" placeholder="Assign to (Email)">
+
+    <button onclick="createTask()">Create Task</button>
+
+    <h3>Tasks</h3>
+    <div id="adminTasks"></div>
+</div>
+
+<!-- USER DASHBOARD -->
+<div class="container hidden" id="userPage">
+    <h2>User Dashboard</h2>
+    <h3>Your Tasks</h3>
+    <div id="userTasks"></div>
+</div>
+
+<script>
+let tasks = [];
+
+function login() {
+    const role = document.getElementById("role").value;
+
+    document.getElementById("loginPage").classList.add("hidden");
+
+    if (role === "admin") {
+        document.getElementById("adminPage").classList.remove("hidden");
+    } else {
+        document.getElementById("userPage").classList.remove("hidden");
+        loadUserTasks();
+    }
+}
+
+function createTask() {
+    const task = {
+        title: document.getElementById("title").value,
+        description: document.getElementById("description").value,
+        priority: document.getElementById("priority").value,
+        assignedTo: document.getElementById("assignedTo").value,
+        status: "Pending"
+    };
+
+    tasks.push(task);
+    displayAdminTasks();
+    alert("Task Created Successfully");
+}
+
+function displayAdminTasks() {
+    const container = document.getElementById("adminTasks");
+    container.innerHTML = "";
+
+    tasks.forEach((t, i) => {
+        container.innerHTML += `
+            <div class="task">
+                <b>${t.title}</b><br>
+                ${t.description}<br>
+                Priority: ${t.priority}<br>
+                Assigned To: ${t.assignedTo}<br>
+                Status: ${t.status}
+            </div>
+        `;
+    });
+}
+
+function loadUserTasks() {
+    const container = document.getElementById("userTasks");
+    container.innerHTML = "";
+
+    tasks.forEach(t => {
+        container.innerHTML += `
+            <div class="task">
+                <b>${t.title}</b><br>
+                ${t.description}<br>
+                Priority: ${t.priority}<br>
+                Status: ${t.status}
+            </div>
+        `;
+    });
+}
+</script>
+
+</body>
+</html>
